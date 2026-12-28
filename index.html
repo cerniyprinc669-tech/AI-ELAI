@@ -4,15 +4,26 @@
     <meta charset="UTF-8">
     <title>AI Ассистент</title>
     <style>
-        #chatBox { height: 300px; border: 1px solid #ccc; overflow-y: scroll; padding: 10px; margin-bottom: 10px; }
-        .message { margin-bottom: 15px; }
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; padding: 20px; background: #111; color: #fff; }
+        #avatarContainer { width: 100%; max-width: 600px; height: 350px; margin-bottom: 20px; background: #000; border-radius: 10px; overflow: hidden; }
+        #chatBox { width: 100%; max-width: 600px; height: 200px; border: 1px solid #333; background: #1e1e1e; overflow-y: scroll; padding: 10px; border-radius: 5px; }
+        .input-area { width: 100%; max-width: 600px; margin-top: 10px; display: flex; }
+        input { flex: 1; padding: 10px; border: 1px solid #333; border-radius: 4px; background: #222; color: #fff; }
+        button { padding: 10px 20px; border: none; background: #007bff; color: white; border-radius: 4px; cursor: pointer; margin-left: 5px; }
+        .message { margin-bottom: 10px; }
     </style>
 </head>
 <body>
 
+    <div id="avatarContainer">
+        <!-- Сюда встанет твой аватар -->
+    </div>
+
     <div id="chatBox"></div>
-    <input type="text" id="userInput" placeholder="Введите сообщение...">
-    <button onclick="sendMessage()">Отправить</button>
+    <div class="input-area">
+        <input type="text" id="userInput" placeholder="Введите сообщение...">
+        <button onclick="sendMessage()">Отправить</button>
+    </div>
 
     <script>
         function sendMessage() {
@@ -21,12 +32,13 @@
             if (!message.trim()) return;
 
             const chatBox = document.getElementById('chatBox');
-            chatBox.innerHTML += '<div class="message">' + message + '</div>';
+            chatBox.innerHTML += '<div class="message">Вы: ' + message + '</div>';
             input.value = '';
             
             setTimeout(function() {
-                chatBox.innerHTML += '<div class="message">Привет! Я готов помочь.</div>';
-            }, 1000);
+                chatBox.innerHTML += '<div class="message">Ассистент: Я вас слушаю.</div>';
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }, 500);
         }
     </script>
 </body>
