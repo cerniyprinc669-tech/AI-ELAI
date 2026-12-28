@@ -21,7 +21,7 @@ input, button { width: 100%; padding: 10px; margin-bottom: 5px; box-sizing: bord
 function sendMessage() {
 const input = document.getElementById('user-input');
 const chatBox = document.getElementById('chat-box');
-конст text = input.value.trim();
+const text = input.value.trim();
 if (!text) return;
 chatBox.innerHTML += &lt;div class="message"&gt;&lt;span class="user"&gt;Вы:&lt;/span&gt; ${text}&lt;/div&gt;;
 input.value = '';
