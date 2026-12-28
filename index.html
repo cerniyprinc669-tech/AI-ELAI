@@ -1,19 +1,36 @@
-<!DOCTYPE html>
-<html>
+!DOCTYPE html>
+<html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <title>AI Assistant</title>
-
+<meta charset="UTF-8">
+<title>AI Чат</title>
+<style>
+body { font-family: sans-serif; max-width: 600px; margin: 20px auto; padding: 20px; }
+#chat-box { height: 300px; border: 1px solid #ccc; overflow-y: scroll; padding: 10px; margin-bottom: 10px; }
+.message { margin-bottom: 10px; }
+.user { color: blue; font-weight: bold; }
+.bot { color: green; font-weight: bold; }
+input, button { width: 100%; padding: 10px; margin-bottom: 5px; box-sizing: border-box; }
+</style>
 </head>
-<body><iframe width="560" height="315" src="https://app.heygen.com/embeds/cf130552411d43fb87ac8b7396e83389" title="Приветствие Эльнура" frameborder="0" allow="encrypted-media; fullscreen;" allowfullscreen></iframe>
-  <h1>Привет, я ваш AI ассистент</h1>
-  <button onclick="speak('Привет! Чем помочь?')">Заговорить</ со мной</button>
-
-  <script>
-    function speak(text) {
-      const utterance = new SpeechSynthesisUtterance(text);
-      window.speechSynthesis.speak(utterance);
-    }
-  </script>
+<body>
+<h2>AI Ассистент</h2>
+<div id="chat-box"></div>
+<input type="text" id="user-input" placeholder="Введите сообщение...">
+<button onclick="sendMessage()">Отправить</button>
+<script>
+function sendMessage() {
+const input = document.getElementById('user-input');
+const chatBox = document.getElementById('chat-box');
+конст text = input.value.trim();
+if (!text) return;
+chatBox.innerHTML += &lt;div class="message"&gt;&lt;span class="user"&gt;Вы:&lt;/span&gt; ${text}&lt;/div&gt;;
+input.value = '';
+setTimeout(() => {
+chatBox.innerHTML += &lt;div class="message"&gt;&lt;span class="bot"&gt;AI:&lt;/span&gt; Привет! Чем могу помочь?&lt;/div&gt;;
+chatBox.scrollTop = chatBox.scrollHeight;
+}, 1000);
+}
+</script>
 </body>
 </html>
+Вставь этот код, сохрани изменения в GitHub, и у тебя будет рабочая страница чата.
