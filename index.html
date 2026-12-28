@@ -3,11 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Elai</title>
-    <script src="https://widget.heygen.com/embed.js" data-bind="id: 'ad54714197e442c5bdaff0a32aa410b0'" defer></script>
+    <title>AI EL-AI</title>
+    <script type="module" src="https://unpkg.com/@heygen/streaming-avatar@latest/dist/index.js"></script>
 </head>
 <body>
-    <h1>Привет!</h1>
+    <script type="module">
+        import { StreamingAvatar } from '@heygen/streaming-avatar';
+        async function start() {
+            const avatar = new StreamingAvatar({
+                token: 'eff73f57f32b43b69918a769ccf285b7'
+            });
+            await avatar.createStartAvatar({
+                quality: 'medium'
+            });
+        }
+        start();
+    </script>
 </body>
 </html>
 
